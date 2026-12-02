@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shelfDocument>
+  <toolshelf name="gulib" label="Gulib">
+    <memberTool name="localize_hdas"/>
+  </toolshelf>
+
+  <tool name="localize_hdas" label="Localize HDAs" icon="MISC_python">
+    <helpText><![CDATA[Copy the custom HDAs used in this hip (picked in a list) to $HIP/otls, install them to the hip and prefer them.]]></helpText>
+    <script scriptType="python"><![CDATA[
+from gulib import localize_hdas
+localize_hdas.run_tool()
+]]></script>
+  </tool>
+</shelfDocument>

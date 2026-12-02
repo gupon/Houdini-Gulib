@@ -4,3 +4,4 @@ icons/
 
 .DS_Store
 otls/Recipes.hdalc
+__pycache__/
