@@ -173,10 +173,21 @@ def group_by_folder(found):
                   key=lambda g: (g[1], g[0].lower()))
 
 
+def _short_folder(folder):
+    """Last two folders, plus the vendor folder name under Program Files."""
+    parts = folder.split("/")
+    tail = "/".join(parts[-2:])
+    for root in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)")):
+        if root and _is_under(folder, root):
+            rel = parts[len(root.replace("\\", "/").rstrip("/").split("/")):]
+            return rel[0] + "/.../" + tail if len(rel) > 3 else "/".join(rel)
+    return ".../" + tail
+
+
 def _group_label(folder, keys, max_names=4):
     names = [key.split("/", 1)[1] for key in keys]
     shown = ", ".join(names[:max_names]) + (", ..." if len(names) > max_names else "")
-    return "%s    [%d]  %s" % (folder, len(keys), shown)
+    return "%s    [%d]  %s" % (_short_folder(folder), len(keys), shown)
 
 
 def run_tool():
@@ -200,7 +211,7 @@ def run_tool():
                 "and prefer them. Vendor folders (Labs, Redshift, ...) are off\n"
                 "by default. The hip will be saved.",
         title="Localize HDAs", column_header="Library folder    [count]  HDAs",
-        clear_on_cancel=True, width=900, height=360)
+        clear_on_cancel=True, width=640, height=360)
     if not picked:
         return
 
