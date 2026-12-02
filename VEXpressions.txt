@@ -1,0 +1,46 @@
+attribwrangle/snippet
+   [gu] point | set default N/UP
+   @N = {0, 0, 1};
+   @up = {0, 1, 0};
+
+attribwrangle/snippet
+   [gu] point | percent
+   float pct = @ptnum / (float)@numpt;
+
+attribwrangle/snippet
+   [gu] point | Random N/UP Cone
+   v@up = sample_direction_cone(
+      chv("center_up"),
+      radians(chf("max_angle_up")),
+      rand(@ptnum + chf("seed_up"))
+   );
+
+   vector2 dir = sample_circle_arc(
+      chu("center_n"),
+      radians(chf("max_angle_n")),
+      rand(@ptnum + chf("seed_n"))
+   );
+
+   v@N = set(dir.x, 0, dir.y);
+
+attribwrangle/snippet
+   [gu] point | NDC
+   @P = toNDC(chs("cam"), @P);
+   @P.z = 0;
+   @P -= {0.5, 0.5, 0};
+   @P *= chf("scale");
+
+attribwrangle/snippet
+   [gu] point | Delete Random
+   if (rand(@ptnum + chf("seed")) < chf("thres")) removepoint(0, @ptnum); 
+
+attribwrangle/snippet
+   [gu] point | Trim Attributes
+   f@u0 = chf("u0");
+   f@u1 = chf("u1");
+   f@u_offset = chf("offset");
+   i@target_prim = chi("target_prim");
+
+attribwrangle/snippet
+   [gu] point | Curve U
+   f@u = vertexprimindex(0, @vtxnum) / (float)len(primpoints(0, @primnum));
