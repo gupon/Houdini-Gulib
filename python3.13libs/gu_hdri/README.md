@@ -1,7 +1,6 @@
 # GU HDRI Browser
 
 HDRI をサムネイルで一覧し、クリックでライトのテクスチャに設定するブラウザ。
-AI モデルや重い依存ライブラリは使わず、Houdini 22 に同梱の Python(OpenImageIO、numpy、Pillow、PySide6)だけで動く。
 
 - パネル:`Gulib/python_panels/gu_hdri_browser.pypanel`(ペインタブのメニューから GU HDRI Browser)
 - ライブラリの構成と build スクリプトの仕様は、ライブラリの root にある `README_hdri_library.md` を参照。要約すると次のとおり。
