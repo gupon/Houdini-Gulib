@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <interface name="gu_hdri_browser" label="GU HDRI Browser" icon="MISC_python" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+from gu_hdri import houdini as gu_hdri_houdini
+
+_browser = None
+
+
+def onCreateInterface():
+    global _browser
+    _browser = gu_hdri_houdini.create_interface()
+    return _browser
+
+
+def onDestroy():
+    if _browser is not None:
+        _browser.shutdown()
+]]></script>
+    <includeInPaneTabMenu menu_position="0" create_separator="false"/>
+    <includeInToolbarMenu menu_position="0" create_separator="false"/>
+    <help><![CDATA[Browse HDRIs with thumbnails and metadata; click to set a Dome Light texture.]]></help>
+  </interface>
+</pythonPanelDocument>
